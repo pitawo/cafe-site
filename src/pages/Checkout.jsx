@@ -28,7 +28,7 @@ const Checkout = () => {
 
     if (cartItems.length === 0) {
         return (
-            <div className="container" style={{ maxWidth: '640px', padding: 'var(--spacing-lg) 0' }}>
+            <div className="container" style={{ maxWidth: '640px', paddingBlock: 'var(--spacing-lg)' }}>
                 <h1>お支払い</h1>
                 <p>カートに商品がありません。</p>
                 <Link to="/menu" className="btn btn-primary">メニューを見る</Link>
@@ -54,8 +54,8 @@ const Checkout = () => {
         }, 1400);
     };
 
-    const row = { display: 'flex', justifyContent: 'space-between', padding: '0.35rem 0' };
-    const field = { display: 'flex', flexDirection: 'column', gap: '0.35rem' };
+    const row = { display: 'flex', justifyContent: 'space-between', gap: 'var(--spacing-md)', padding: '0.35rem 0' };
+    const field = { display: 'flex', flexDirection: 'column', gap: '0.35rem', minWidth: 0 };
     const input = { padding: '0.75rem', width: '100%', boxSizing: 'border-box' };
     const readonly = { ...input, backgroundColor: 'var(--color-bg-secondary)', color: 'var(--color-text-secondary)' };
     const card = {
@@ -66,17 +66,17 @@ const Checkout = () => {
     };
 
     return (
-        <div className="container" style={{ maxWidth: '640px', padding: 'var(--spacing-lg) 0' }}>
+        <div className="container" style={{ maxWidth: '640px', paddingBlock: 'var(--spacing-lg)' }}>
             <h1>お支払い</h1>
 
-            <p className="notice">
+            <p className="notice" style={{ marginBlock: 'var(--spacing-md)' }}>
                 <strong>これはデモです。実際の決済は行われません。</strong>
                 カード情報はデモ用の値が入力済みで、変更できないようにしてあります。
                 入力した内容がブラウザの外に送られることはありません。
             </p>
 
             <section style={card}>
-                <h2 style={{ fontSize: '1rem', marginTop: 0 }}>ご注文内容</h2>
+                <h2 style={{ fontSize: '1rem', marginBottom: 'var(--spacing-sm)' }}>ご注文内容</h2>
                 {cartItems.map((item) => (
                     <div key={item.id} style={row}>
                         <span>{item.name} × {item.quantity}</span>
@@ -98,7 +98,7 @@ const Checkout = () => {
 
             <form onSubmit={handleSubmit}>
                 <section style={card}>
-                    <h2 style={{ fontSize: '1rem', marginTop: 0 }}>お受け取り</h2>
+                    <h2 style={{ fontSize: '1rem', marginBottom: 'var(--spacing-sm)' }}>お受け取り</h2>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)' }}>
                         <label style={field}>
                             お名前
@@ -134,8 +134,8 @@ const Checkout = () => {
                 </section>
 
                 <section style={card}>
-                    <h2 style={{ fontSize: '1rem', marginTop: 0 }}>お支払い方法</h2>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)', marginTop: 0 }}>
+                    <h2 style={{ fontSize: '1rem', marginBottom: 'var(--spacing-sm)' }}>お支払い方法</h2>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)', marginBottom: 'var(--spacing-md)' }}>
                         デモ用のカード情報が入力済みです（編集できません）
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-md)' }}>

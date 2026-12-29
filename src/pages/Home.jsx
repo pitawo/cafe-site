@@ -16,7 +16,6 @@ const Home = () => {
                 style={{
                     position: 'relative',
                     color: 'white',
-                    padding: 'calc(var(--spacing-xl) * 1.5) var(--spacing-md)',
                     textAlign: 'center',
                     backgroundImage: `url(${storefront})`,
                     backgroundSize: 'cover',
@@ -33,10 +32,10 @@ const Home = () => {
                     }}
                 />
                 <div style={{ position: 'relative' }}>
-                    <h1 style={{ fontSize: 'var(--font-size-3xl)', marginBottom: 'var(--spacing-md)' }}>
+                    <h1>
                         カフェサイトへようこそ
                     </h1>
-                    <p style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--spacing-lg)' }}>
+                    <p>
                         厳選豆のコーヒーと自家製スイーツを、画面の向こうからお届けします。
                     </p>
                     <Link
@@ -49,7 +48,7 @@ const Home = () => {
                 </div>
             </section>
 
-            <div className="container" style={{ padding: 'var(--spacing-lg) 0' }}>
+            <div className="container" style={{ paddingBlock: 'var(--spacing-lg)' }}>
                 <p className="notice" style={{ marginBottom: 'var(--spacing-lg)' }}>
                     このサイトはポートフォリオ用のデモです。実在のカフェ・店舗ではありません。
                     以下のお知らせ・営業時間もすべて架空の内容です。
@@ -57,7 +56,7 @@ const Home = () => {
 
                 <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
                     gap: 'var(--spacing-lg)',
                 }}>
                     <section>
@@ -70,7 +69,7 @@ const Home = () => {
                                     padding: 'var(--spacing-sm) 0',
                                     borderBottom: '1px solid var(--color-border)',
                                 }}>
-                                    <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', marginRight: 'var(--spacing-sm)' }}>
+                                    <span style={{ color: 'var(--color-text-secondary)', fontSize: '0.875rem', display: 'block' }}>
                                         {item.date}
                                     </span>
                                     {item.text}

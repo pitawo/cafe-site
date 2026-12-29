@@ -10,29 +10,19 @@ const Navbar = () => {
     const location = useLocation();
 
     return (
-        <nav style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '1rem 2rem',
-            backgroundColor: 'white',
-            boxShadow: 'var(--shadow-sm)',
-            position: 'sticky',
-            top: 0,
-            zIndex: 100
-        }}>
-            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1.25rem', fontWeight: 'bold', color: 'var(--color-brand-primary)' }}>
-                <img src={logo} alt="" width="36" height="36" style={{ display: 'block' }} />
+        <nav className="navbar">
+            <Link to="/" className="navbar-brand">
+                <img src={logo} alt="" width="36" height="36" />
                 <span>カフェサイト</span>
             </Link>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-                <div style={{ display: 'flex', gap: '1.5rem' }}>
-                    <Link to="/" style={{ fontWeight: 500 }}>ホーム</Link>
-                    <Link to="/menu" style={{ fontWeight: 500 }}>メニュー</Link>
+            <div className="navbar-right">
+                <div className="navbar-links">
+                    <Link to="/" className="navbar-home">ホーム</Link>
+                    <Link to="/menu">メニュー</Link>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div className="navbar-actions">
                     <Link to="/cart" aria-label={`カート${cartCount > 0 ? `（${cartCount}点）` : ''}`} style={{ position: 'relative' }}>
                         <ShoppingBag size={24} aria-hidden="true" />
                         {cartCount > 0 && (
@@ -56,10 +46,9 @@ const Navbar = () => {
                     </Link>
 
                     {user ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                            <User size={24} />
-                            <span style={{ fontSize: '0.875rem' }}>{user.name}</span>
-                            <button onClick={logout} className="btn-outline" style={{ padding: '0.25rem 0.5rem', fontSize: '0.75rem' }}>
+                        <div className="navbar-user">
+                            <span className="navbar-name"><User size={24} aria-hidden="true" />{user.name}</span>
+                            <button onClick={logout} className="btn btn-outline navbar-btn">
                                 ログアウト
                             </button>
                         </div>
@@ -67,8 +56,7 @@ const Navbar = () => {
                         <Link
                             to="/login"
                             state={{ from: location.pathname }}
-                            className="btn btn-primary"
-                            style={{ padding: '0.5rem 1rem' }}
+                            className="btn btn-primary navbar-btn"
                         >
                             サインイン
                         </Link>

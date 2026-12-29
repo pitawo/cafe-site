@@ -9,7 +9,7 @@ const FloatingCartButton = () => {
     const { pathname } = useLocation();
 
     if (cartCount <= 0) return null;
-    if (pathname === '/cart') return null; // カート画面では出す意味がないので隠す
+    if (pathname === '/cart' || pathname === '/checkout') return null; // カートでは意味がなく、お支払いでは入力欄に重なる
 
     return (
         <Link

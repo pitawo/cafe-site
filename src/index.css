@@ -59,6 +59,20 @@ button {
   font-family: inherit;
 }
 
+/* 16px 未満だと、iPhone は入力欄を押したときに画面を勝手に拡大する */
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
 ul {
   list-style: none;
 }
@@ -83,6 +97,7 @@ img {
   padding: 0.75rem 1.5rem;
   border-radius: 9999px; /* Pill shape */
   font-weight: 600;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -110,6 +125,86 @@ img {
 .text-center { text-align: center; }
 .mt-4 { margin-top: 1rem; }
 .mb-4 { margin-bottom: 1rem; }
+
+/* ヘッダー */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: white;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-brand-primary);
+}
+
+.navbar-right { display: flex; align-items: center; gap: 2rem; }
+.navbar-links { display: flex; gap: 1.5rem; font-weight: 500; }
+.navbar-actions { display: flex; align-items: center; gap: 1rem; }
+.navbar-user { display: flex; align-items: center; gap: 0.5rem; }
+.navbar-name { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.navbar-btn { padding: 0.5rem 1rem; }
+
+/* トップの写真 */
+.hero {
+  padding: 6rem var(--spacing-md);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  margin-bottom: var(--spacing-md);
+}
+
+.hero p {
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  margin-bottom: var(--spacing-lg);
+  text-wrap: balance;
+}
+
+/* カートの数量と削除 */
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--color-text-primary);
+  font-size: 1.125rem;
+}
+
+.remove-btn {
+  height: 40px;
+  padding: 0 0.75rem;
+  background: none;
+  color: #b3261e;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* スマホ。ホームへはロゴから戻れるので、リンクは1つ減らす */
+@media (max-width: 640px) {
+  .navbar { padding: 0.75rem; }
+  .navbar-brand { gap: 0.375rem; font-size: 1rem; }
+  .navbar-brand img { width: 28px; height: 28px; }
+  .navbar-right,
+  .navbar-actions { gap: 0.75rem; }
+  .navbar-links { font-size: 0.875rem; }
+  .navbar-home,
+  .navbar-name { display: none; }
+  .navbar-btn { padding: 0.5rem 0.75rem; font-size: 0.75rem; }
+  .hero { padding-block: 4rem; }
+}
 
 /* デモであることを伝えるお知らせ */
 .notice {

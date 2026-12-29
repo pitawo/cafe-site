@@ -9,7 +9,7 @@ const Success = () => {
     const orderNumber = state?.orderNumber;
 
     return (
-        <div className="container text-center" style={{ padding: 'var(--spacing-xl) 0', maxWidth: '600px' }}>
+        <div className="container text-center" style={{ paddingBlock: 'var(--spacing-xl)', maxWidth: '600px' }}>
             <h1 style={{ color: 'var(--color-brand-primary)' }}>ご注文ありがとうございます</h1>
 
             {orderNumber && (

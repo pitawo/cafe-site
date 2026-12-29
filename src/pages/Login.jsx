@@ -22,7 +22,7 @@ const Login = () => {
         <div className="container" style={{ maxWidth: '400px', marginTop: 'var(--spacing-xl)' }}>
             <h1>サインイン</h1>
 
-            <p className="notice" style={{ marginBottom: 'var(--spacing-md)' }}>
+            <p className="notice" style={{ marginBlock: 'var(--spacing-md)' }}>
                 デモのため<strong>入力は任意</strong>です。空のままサインインするとゲストとして続けられます。
                 パスワードは受け取りも保存もしません。
             </p>

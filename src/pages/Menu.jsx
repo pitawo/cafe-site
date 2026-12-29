@@ -53,7 +53,7 @@ const DrinkCard = ({ product, size, onSizeChange, onAdd }) => {
             <div style={{ padding: 'var(--spacing-md)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-sm)' }}>
                     <h3 style={{ fontSize: '1.25rem' }}>{product.name}</h3>
-                    <span style={{ fontWeight: 'bold' }}>{formatYen(price)}</span>
+                    <span style={{ fontWeight: 'bold', whiteSpace: 'nowrap', marginLeft: 'var(--spacing-sm)' }}>{formatYen(price)}</span>
                 </div>
                 <p style={{ color: 'var(--color-text-secondary)', marginBottom: 'var(--spacing-md)', minHeight: '3rem' }}>
                     {product.description}
@@ -68,7 +68,7 @@ const DrinkCard = ({ product, size, onSizeChange, onAdd }) => {
                             onClick={() => onSizeChange(product.id, s)}
                             style={{
                                 flex: 1,
-                                padding: '0.4rem 0',
+                                padding: '0.6rem 0',
                                 borderRadius: '6px',
                                 border: `1px solid var(--color-brand-primary)`,
                                 backgroundColor: size === s ? 'var(--color-brand-primary)' : 'transparent',
@@ -99,7 +99,7 @@ const SweetCard = ({ product, onAdd }) => (
         <div style={{ padding: 'var(--spacing-md)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-sm)' }}>
                 <h3 style={{ fontSize: '1.25rem' }}>{product.name}</h3>
-                <span style={{ fontWeight: 'bold' }}>{formatYen(product.price)}</span>
+                <span style={{ fontWeight: 'bold', whiteSpace: 'nowrap', marginLeft: 'var(--spacing-sm)' }}>{formatYen(product.price)}</span>
             </div>
             <p style={{ color: 'var(--color-text-secondary)', marginBottom: 'var(--spacing-md)', minHeight: '3rem' }}>
                 {product.description}
@@ -144,13 +144,13 @@ const Menu = () => {
     };
 
     return (
-        <div className="container" style={{ padding: 'var(--spacing-lg) 0' }}>
+        <div className="container" style={{ paddingBlock: 'var(--spacing-lg)' }}>
             <h1 className="text-center" style={{ marginBottom: 'var(--spacing-lg)' }}>メニュー</h1>
 
             <h2 style={{ marginBottom: 'var(--spacing-md)' }}>ドリンク</h2>
             <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))',
                 gap: 'var(--spacing-lg)',
                 marginBottom: 'var(--spacing-xl)',
             }}>
@@ -168,7 +168,7 @@ const Menu = () => {
             <h2 style={{ marginBottom: 'var(--spacing-md)' }}>スイーツ・フード</h2>
             <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))',
                 gap: 'var(--spacing-lg)',
             }}>
                 {SWEETS.map((product) => (

@@ -7,7 +7,7 @@ const Cart = () => {
 
     if (cartItems.length === 0) {
         return (
-            <div className="container text-center" style={{ padding: 'var(--spacing-xl) 0' }}>
+            <div className="container text-center" style={{ paddingBlock: 'var(--spacing-xl)' }}>
                 <h1>カートに商品がありません</h1>
                 <Link to="/menu" className="btn btn-primary mt-4">メニューを見る</Link>
             </div>
@@ -15,7 +15,7 @@ const Cart = () => {
     }
 
     return (
-        <div className="container" style={{ padding: 'var(--spacing-lg) 0' }}>
+        <div className="container" style={{ paddingBlock: 'var(--spacing-lg)' }}>
             <h1>カート</h1>
             <div style={{ marginTop: 'var(--spacing-md)' }}>
                 {cartItems.map((item) => (
@@ -23,7 +23,9 @@ const Cart = () => {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        padding: 'var(--spacing-md)',
+                        flexWrap: 'wrap',
+                        gap: 'var(--spacing-sm)',
+                        padding: 'var(--spacing-md) 0',
                         borderBottom: '1px solid var(--color-border)'
                     }}>
                         <div>
@@ -33,16 +35,18 @@ const Cart = () => {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-sm)' }}>
                             <button
                                 onClick={() => updateQuantity(item.id, -1)}
-                                style={{ padding: '0.25rem 0.5rem', border: '1px solid #ccc' }}
-                            >-</button>
-                            <span>{item.quantity}</span>
+                                className="qty-btn"
+                                aria-label={`${item.name}を1つ減らす`}
+                            >−</button>
+                            <span style={{ minWidth: '1.5rem', textAlign: 'center' }}>{item.quantity}</span>
                             <button
                                 onClick={() => updateQuantity(item.id, 1)}
-                                style={{ padding: '0.25rem 0.5rem', border: '1px solid #ccc' }}
+                                className="qty-btn"
+                                aria-label={`${item.name}を1つ増やす`}
                             >+</button>
                             <button
                                 onClick={() => removeFromCart(item.id)}
-                                style={{ marginLeft: 'var(--spacing-md)', color: 'red' }}
+                                className="remove-btn"
                             >削除</button>
                         </div>
                     </div>
